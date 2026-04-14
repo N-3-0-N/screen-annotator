@@ -1,0 +1,86 @@
+@use "variables" as *;
+@use "base";
+@use "toolbar";
+@use "screen-view";
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: $color-surface-2;
+    border-bottom: 1px solid $color-border;
+    flex-shrink: 0;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $color-text;
+  }
+
+  &__subtitle {
+    font-size: 12px;
+    color: $color-text-faint;
+    letter-spacing: 0.01em;
+  }
+
+  &__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  &__footer {
+    padding: 6px 16px;
+    font-size: 11px;
+    color: $color-text-faint;
+    background: $color-surface;
+    border-top: 1px solid $color-border;
+    flex-shrink: 0;
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      font-size: 10px;
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.04);
+      color: $color-text-muted;
+      margin: 0 1px;
+    }
+  }
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(229, 57, 53, 0.07);
+  border-bottom: 1px solid rgba(229, 57, 53, 0.2);
+  color: #c62828;
+  font-size: 13px;
+
+  button {
+    font-size: 16px;
+    opacity: 0.6;
+    padding: 0 4px;
+    &:hover {
+      opacity: 1;
+    }
+  }
+}

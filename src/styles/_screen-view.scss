@@ -1,0 +1,60 @@
+@use "variables" as *;
+
+.screen-view {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  background: #ddeeff;
+  min-height: 0;
+
+  &--empty {
+    background: radial-gradient(ellipse at center, #e8f1fd 0%, #d6e8fb 100%);
+  }
+
+  &__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: $color-text-muted;
+    text-align: center;
+
+    svg {
+      width: 64px;
+      height: 64px;
+      opacity: 0.3;
+    }
+    p {
+      font-size: 16px;
+      font-weight: 600;
+      color: $color-text;
+      letter-spacing: -0.01em;
+    }
+    span {
+      font-size: 13px;
+    }
+  }
+
+  &__video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.annotation-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+
+  &:not(.active) {
+    cursor: default;
+  }
+}
